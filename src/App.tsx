@@ -69,13 +69,12 @@ function App() {
   };
 
   const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about-section');
-    if (aboutSection) {
-      const rect = aboutSection.getBoundingClientRect();
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const targetY = rect.top + scrollTop;
+    const footer = document.querySelector('footer');
+    if (footer) {
+      const windowHeight = window.innerHeight;
+      const elementPosition = footer.offsetTop - windowHeight;
       window.scrollTo({
-        top: targetY,
+        top: elementPosition,
         behavior: 'smooth'
       });
     }
@@ -89,19 +88,19 @@ function App() {
         <div className="flex flex-wrap justify-center sm:justify-start gap-2 sm:gap-4">
           <div className="flex items-center gap-1 sm:gap-2 hover:text-red-700 transition-colors">
             <Phone className="w-6 h-6 sm:w-5 sm:h-5" />
-            <a href="tel:+543516503404" className="font-semibold text-lg sm:text-lg transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-red-50 px-2 rounded">
+            <a href="tel:+543516503404" className="font-semibold text-[10px] leading-none sm:text-sm md:text-base">
               351 6503404
             </a>
           </div>
           <div className="flex items-center gap-1 sm:gap-2 hover:text-red-700 transition-colors">
             <Phone className="w-6 h-6 sm:w-5 sm:h-5" />
-            <a href="tel:+543518044952" className="font-semibold text-lg sm:text-lg transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-red-50 px-2 rounded">
+            <a href="tel:+543518044952" className="font-semibold text-[10px] leading-none sm:text-sm md:text-base">
               351 8044952
             </a>
           </div>
           <div className="flex items-center gap-1 sm:gap-2 hover:text-red-700 transition-colors">
             <Phone className="w-6 h-6 sm:w-5 sm:h-5" />
-            <a href="tel:+543514923068" className="font-semibold text-lg sm:text-lg transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-red-50 px-2 rounded">
+            <a href="tel:+543514923068" className="font-semibold text-[10px] leading-none sm:text-sm md:text-base">
               351 4923068
             </a>
           </div>
@@ -111,7 +110,7 @@ function App() {
           <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
           <a
             href="mailto:serviciotecnicoehlers@gmail.com"
-            className="font-medium text-xs sm:text-base transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-red-50 px-2 rounded"
+            className="font-medium text-xs sm:text-base"
           >
             serviciotecnicoehlers@gmail.com
           </a>
@@ -159,7 +158,7 @@ function App() {
       )}
 
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 bg-gradient-to-b from-white via-gray-50 to-gray-100 shadow-lg border-b-2 border-red-600 w-full">
+      <header className="sticky top-0 z-50 bg-white shadow-md border-b-2 border-red-600 w-full">
         <div className="container mx-auto px-2 sm:px-4 flex flex-col sm:flex-row justify-between items-center py-2">
           {/* En móviles: Logo arriba (order-1), Contacto abajo (order-2).
               En desktop (sm): Contacto a la izquierda (order-1), Logo a la derecha (order-2). */}
@@ -172,110 +171,184 @@ function App() {
         </div>
       </header>
 
-
-      {/* Hero Section with Video Background */}
-      <section className="relative h-screen overflow-hidden flex items-start sm:items-center">
-        {/* Video background */}
+      {/* Hero Section */}
+      <section className="relative min-h-[70vh] sm:h-[95vh] flex items-center overflow-hidden">
+        {/* Background Video */}
         <video
-          className="absolute inset-0 w-full h-full object-cover z-0"
-          src="/fondovid.mp4"
+          className="absolute inset-0 w-full h-full object-cover"
+          src="/videoehlers1.mp4"
+          poster="/frente.jpg"
           autoPlay
           loop
           muted
           playsInline
+          aria-hidden="true"
         />
-        {/* Overlay for darkening video */}
-        <div className="absolute inset-0 bg-black opacity-30 z-10"></div>
-        <div className="container mx-auto px-2 sm:px-4 h-full flex flex-col justify-center relative z-20">
-          <div className="max-w-2xl mx-auto text-center pt-10 sm:pt-0 py-12 sm:py-24">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4 sm:mb-6">
-              Servicio Técnico{' '}
-    <span className="text-red-600 uppercase whitespace-nowrap" style={{ textShadow: '0 0 2px #000, 1px 1px 2px #000, -1px -1px 2px #000', display: 'inline' }}>EHLERS</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-200 mb-8">
-              Especialistas en reparación y mantenimiento de portones automáticos.
-            </p>
+        {/* Overlay oscuro sobre el video */}
+        <div className="absolute inset-0 bg-black bg-opacity-50"></div>
 
-            {/* CTA Buttons - Desktop */}
-            <div className="hidden sm:flex justify-center gap-4 mb-8">
-              <div className="flex justify-center items-center gap-4 mb-8">
-                <a
-                  href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition-all duration-200 hover:shadow-2xl hover:scale-105"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  Contacto WhatsApp
-                </a>
-                <a
-                  href="#"
-                  onClick={e => {
-                    e.preventDefault();
-                    scrollToAbout();
-                  }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold shadow-lg transition-all duration-200 hover:shadow-2xl hover:scale-105"
-                  style={{ alignSelf: 'center' }}
-                >
-                  <ChevronDown className="w-5 h-5" />
-                  <span className="whitespace-nowrap">Más sobre nosotros</span>
-                </a>
-                <a
-                  href="tel:+543516503404"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg transition-all duration-200 hover:shadow-2xl hover:scale-105"
-                >
-                  <Phone className="w-5 h-5" />
-                  Llamar directo
-                </a>
+        {/* Content */}
+        <div className="relative z-10 container mx-auto px-4 sm:px-8 py-8 sm:py-0 h-full flex items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center w-full">
+            {/* Left Content - Service Info */}
+            <div className="text-white space-y-4 sm:space-y-6">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-none">
+                <span className="block">SERVICIO TÉCNICO</span>
+                <span className="block">PORTONES AUTOMÁTICOS</span>
+                <span className="text-red-600 block text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-none mt-2">EHLERS</span>
+              </h1>
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base md:text-lg">
+                  <div className="w-3 h-3 bg-red-600 rounded-full"></div>
+                  <span className="text-white font-medium">Reparaciones y mantenimiento</span>
+                </div>
+                <div className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base md:text-lg">
+                  <div className="w-3 h-3 bg-red-600 rounded-full"></div>
+                  <span className="text-white font-medium">Presupuestos sin cargo</span>
+                </div>
+                <div className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base md:text-lg">
+                  <div className="w-3 h-3 bg-red-600 rounded-full"></div>
+                  <span className="text-white font-medium">Atención de urgencias 24/7</span>
+                </div>
               </div>
             </div>
 
-            {/* CTA Text - Mobile */}
-            <div className="sm:hidden text-center mb-4">
-              <p className="text-sm text-gray-300">
-                ¿Necesitás ayuda inmediata? Llamanos al{' '}
-                <a href="tel:+543516503404" className="text-white font-semibold">
-                  351 6503404
-                </a>
-              </p>
-              {/* CTA Buttons - Mobile */}
-              <div className="flex flex-col gap-3 mt-6 items-center">
-                <a
-                  href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition-all duration-200 w-full justify-center hover:shadow-2xl hover:scale-105"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  WhatsApp
-                </a>
+            {/* Right Content - Quote Form */}
+            <div className="bg-white rounded-lg shadow-2xl p-3 sm:p-4 lg:p-5 w-full max-w-md mx-auto lg:ml-auto lg:mr-0">
+              <div className="text-center mb-3 sm:mb-4">
+                <h2 className="text-sm sm:text-base lg:text-lg font-bold text-gray-800 mb-1">
+                  Comunicate con nosotros
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-600">
+                  Programá tu visita
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-2 sm:space-y-3">
+                <div>
+                  <label htmlFor="name" className="block text-xs font-medium text-gray-700 mb-1">
+                    Nombre completo *
+                  </label>
+                  <div className="relative">
+                    <User className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-3 sm:h-3" />
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors text-xs"
+                      placeholder="Ingresá tu nombre"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="block text-xs font-medium text-gray-700 mb-1">
+                    Teléfono *
+                  </label>
+                  <div className="relative">
+                    <Phone className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-3 sm:h-3" />
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors text-xs"
+                      placeholder="+54 11 XXXX-XXXX"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="email" className="block text-xs font-medium text-gray-700 mb-1">
+                    Email *
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-3 sm:h-3" />
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors text-xs"
+                      placeholder="tu@email.com"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-xs font-medium text-gray-700 mb-1">
+                    Mensaje
+                  </label>
+                  <div className="relative">
+                    <MessageCircle className="absolute left-2 top-2 text-gray-400 w-4 h-4 sm:w-3 sm:h-3" />
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      rows={2}
+                      className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors resize-none text-xs"
+                      placeholder="Contanos sobre tu proyecto..."
+                    />
+                  </div>
+                </div>
+
                 <button
-                  onClick={scrollToAbout}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold shadow-lg transition-all duration-200 w-full justify-center hover:shadow-2xl hover:scale-105"
-                  type="button"
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white font-bold py-2 rounded transition-all duration-200 flex items-center justify-center gap-1 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-xs"
                 >
-                  <ChevronDown className="w-5 h-5" />
-                  Más sobre nosotros
+                  {isSubmitting ? (
+                    <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  ) : (
+                    <>
+                      <MessageCircle className="w-3 h-3" />
+                      Enviar por WhatsApp
+                    </>
+                  )}
                 </button>
-                <a
-                  href="tel:+543516503404"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg transition-all duration-200 w-full justify-center hover:shadow-2xl hover:scale-105"
-                >
-                  <Phone className="w-5 h-5" />
-                  Llamar directo
-                </a>
+              </form>
+
+              <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-200 text-center">
+                <p className="text-xs text-gray-600">
+                  O escribinos:{' '}
+                  <a
+                    href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-red-600 font-semibold hover:underline"
+                  >
+                    +54 11 5854-2227
+                  </a>
+                </p>
               </div>
             </div>
-
-            {/* Scroll Indicator - Mobile */}
           </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-10">
+          <button
+            onClick={scrollToAbout}
+            className="flex flex-col items-center text-white hover:text-red-400 transition-colors group"
+            aria-label="Ir a la sección sobre nosotros"
+          >
+            <ChevronDown className="w-8 h-8 sm:w-10 sm:h-10 group-hover:opacity-100 group-hover:text-red-600 animate-bounce" />
+          </button>
         </div>
       </section>
 
       {/* About Us Section */}
       <section id="about-section" className="py-12 sm:py-24 bg-white">
         <div className="container mx-auto px-2 sm:px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-16 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-16 items-center">
             {/* Left Content - About Info */}
             <div className="space-y-6 sm:space-y-8">
               <div>
@@ -350,7 +423,7 @@ function App() {
                   <div 
                     className="h-20 sm:h-32 bg-cover bg-center rounded-lg shadow-lg"
                     style={{
-                      backgroundImage: 'url("/frente.jpg")'
+                      backgroundImage: 'url("/portonia.jpg")'
                     }}
                   ></div>
                 </div>
@@ -375,7 +448,7 @@ function App() {
                   href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition-all duration-200 border-2 border-white text-base sm:text-lg hover:shadow-2xl hover:scale-105"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition-all duration-200 border-2 border-white text-base sm:text-lg"
                   style={{ boxShadow: '0 4px 16px rgba(34,197,94,0.15)' }}
                 >
                   <MessageCircle className="w-6 h-6 text-white" />
