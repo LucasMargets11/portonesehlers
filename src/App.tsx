@@ -2,6 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MessageCircle, User, ChevronDown, Shield, Clock, Award } from 'lucide-react';
 
 function App() {
+  const WHATSAPP_NUMBER = '5493513243179';
+  const WHATSAPP_TEXT = 'Hola, quiero consultar por un servicio de portones automáticos';
+  const encodedText = encodeURI(WHATSAPP_TEXT);
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -35,27 +39,32 @@ function App() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    let cleaned = value;
+
+    if (name === 'name') {
+      // Solo letras con acentos y espacios
+      cleaned = value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]/g, '');
+    } else if (name === 'phone') {
+      // Solo dígitos
+      cleaned = value.replace(/\D/g, '');
+    }
+
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: cleaned
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Construir mensaje para WhatsApp
-    const whatsappNumber = '5491158542227';
     const message =
       `Hola! Quiero programar una visita.\n` +
       `Nombre: ${formData.name}\n` +
       `Teléfono: ${formData.phone}\n` +
       `Email: ${formData.email}\n` +
       `Mensaje: ${formData.message}`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
 
     // Reset form
@@ -238,6 +247,8 @@ function App() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
+                      pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]{2,}"
+                      title="Solo letras y espacios (mínimo 2 caracteres)"
                       className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors text-xs"
                       placeholder="Ingresá tu nombre"
                     />
@@ -257,8 +268,11 @@ function App() {
                       value={formData.phone}
                       onChange={handleInputChange}
                       required
+                      inputMode="numeric"
+                      pattern="\d{6,15}"
+                      title="Solo números (6 a 15 dígitos)"
                       className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors text-xs"
-                      placeholder="+54 11 XXXX-XXXX"
+                      placeholder="3516503404"
                     />
                   </div>
                 </div>
@@ -320,12 +334,12 @@ function App() {
                 <p className="text-xs text-gray-600">
                   O escribinos:{' '}
                   <a
-                    href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-red-600 font-semibold hover:underline"
                   >
-                    +54 11 5854-2227
+                    +{WHATSAPP_NUMBER}
                   </a>
                 </p>
               </div>
@@ -445,7 +459,7 @@ function App() {
               {/* Botón WhatsApp mucho más abajo */}
               <div className="flex justify-center mt-24 mb-2">
                 <a
-                  href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition-all duration-200 border-2 border-white text-base sm:text-lg"
@@ -462,7 +476,7 @@ function App() {
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/5491158542227?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20portones%20autom%C3%A1ticos"
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`}
         target="_blank"
         rel="noopener noreferrer"
         className={`fixed bottom-4 sm:bottom-6 right-4 sm:right-6 bg-green-500 hover:bg-green-600 text-white p-3 sm:p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 z-50 group ${
