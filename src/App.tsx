@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MessageCircle, User, ChevronDown, Shield, Clock, Award } from 'lucide-react';
 
 function App() {
-  const WHATSAPP_NUMBER = '5493513243179';
+  const WHATSAPP_NUMBER = '5493518044952';
   const WHATSAPP_TEXT = 'Hola, quiero consultar por un servicio de portones automáticos';
   const encodedText = encodeURI(WHATSAPP_TEXT);
 
@@ -58,11 +58,12 @@ function App() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    const emailLine = formData.email ? `Email: ${formData.email}\n` : '';
     const message =
       `Hola! Quiero programar una visita.\n` +
       `Nombre: ${formData.name}\n` +
       `Teléfono: ${formData.phone}\n` +
-      `Email: ${formData.email}\n` +
+      emailLine +
       `Mensaje: ${formData.message}`;
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
@@ -279,7 +280,7 @@ function App() {
 
                 <div>
                   <label htmlFor="email" className="block text-xs font-medium text-gray-700 mb-1">
-                    Email *
+                    Email 
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-3 sm:h-3" />
@@ -289,7 +290,7 @@ function App() {
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      required
+                      /* required eliminado */
                       className="w-full pl-8 sm:pl-7 pr-2 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-red-500 focus:border-red-500 transition-colors text-xs"
                       placeholder="tu@email.com"
                     />
